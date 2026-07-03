@@ -4,8 +4,10 @@ import org.junit.jupiter.api.Test;
 
 public class HelloWorldTestOne {
     @Test
-    public void testHelloWorld() {
+    public void testRestAssured() {
         Response response = RestAssured
+                .given()
+                .queryParam("name", "John")
                 .get("http://playground.learnqa.ru/api/hello")
                 .andReturn();
         response.prettyPrint();
